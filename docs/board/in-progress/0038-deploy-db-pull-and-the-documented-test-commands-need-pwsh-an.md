@@ -83,3 +83,12 @@ OUT-OF-SCOPE: none
 #2: deploy-local.sh is a Bash port of deploy.ps1. It has the same 6 steps and takes --dry-run. README "Deploy" names it. It is not deploy.sh, because that name is the server-side script. Its Git Bash dry run on the PC printed the same step list as pwsh ./deploy.ps1 -DryRun. Still owed: the dry run on ubuntu-dev, which is the proof the card asks for. So #2 is not claimed.
 #3: db-pull.sh uses `mysql` from PATH, or --mysql 'docker exec -i -e MYSQL_PWD <c> mysql'. Its --dry-run prints the ssh ... mysqldump | mysql pipeline, with no C:\ path and nothing run (checked in Git Bash). Still owed: the same dry run on ubuntu-dev. The real pull has not been run anywhere.
 Not changed: docs/planning/next-session.md still gives the Herd php84 path. The card's Why names it, but no task or criterion does.
+
+**2026-10-27** RESULT: blocked
+TESTS: +0 new; suite 803 passed, 2 skipped; pint passed
+TOUCHED: none
+OUT-OF-SCOPE: none
+This take found the build from 730aa85 complete. Nothing that remains can be done by a loop session on the PC:
+#1: the Plans of 0025 (in-progress) and 0037 (human-review) still name C:\Dev\Regenesis, PowerShell and pest.bat/pint.bat. Only an attended session can edit a card. Then remove the ->skip() in tests/Feature/RunDocsTest.php and run the suite.
+#2 and #3: the proof is a dry run of deploy-local.sh --dry-run and db-pull.sh --dry-run ON ubuntu-dev. This session runs on Windows and cannot push, so the branch cannot reach the VM. Rob (or an attended session on ubuntu-dev after the merge) runs both dry runs and compares the step list with pwsh ./deploy.ps1 -DryRun.
+Add not_for_the_loop: to this card, or the loop will pick it up again with nothing to build.
