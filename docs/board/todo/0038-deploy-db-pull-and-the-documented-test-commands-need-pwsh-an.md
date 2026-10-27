@@ -1,0 +1,76 @@
+---
+no_outward_effect: "deploy" is a script written and proved by a dry run on the dev box; nothing reaches the live host
+---
+# Deploy, db-pull and the documented test commands need pwsh and Herd, which the Ubuntu VM does not have
+
+## Why
+Dev work and the unattended loop are moving to the Ubuntu VM `ubuntu-dev` (code in
+`/home/rob/dev`, PHP 8.5 CLI, Node, Docker, no `pwsh`, no Laravel Herd, sites served by PHP-FPM
+behind Caddy). The plan is `C:\Dev\SecondBrain\outputs\2026-10-16 Plan to move dev work and the loop to ubuntu-dev.md`.
+
+The app code is portable. Checked on 2026-10-27: no PSR-4, `use`, view or include name differs in
+case from the file on disk; path joins in `app/Services/Simc/` and their tests use
+`DIRECTORY_SEPARATOR`; no test branches on the OS; `.gitattributes` forces `eol=lf`, and
+`deploy.sh` is LF and is run as `bash deploy.sh`, so its missing executable bit does not matter.
+`tools/grm-sync/` (PowerShell, `wscript`, Task Scheduler, `%LOCALAPPDATA%`) is Windows by design:
+HANDOVER says it runs on Rob's WoW PC, not on a dev box, and it stays as it is. What breaks or
+misleads on Linux:
+
+1. **The run commands.** `docs/HANDOVER.md` "How to pick up" says "From PowerShell" and gives
+   `.\vendor\bin\pest.bat` and `.\vendor\bin\pint.bat --test`, plus Herd at
+   `https://regenesis.test`; its browser-check trap is written about Herd serving `C:\Dev\Regenesis`.
+   Card 0037's Plan says to run `.\vendor\bin\pest.bat` and `.\vendor\bin\pint.bat --test`, and card
+   0025's Plan says "Stand in `C:\Dev\Regenesis`" and run "from the PowerShell tool". The header of
+   `tools/build-webp.php` and `docs/planning/next-session.md` give the run line as
+   `C:/Users/r/.config/herd/bin/php84/php.exe`. None of those exist on Linux.
+2. **The deploy.** `deploy.ps1` is the only local deploy route (`README.md` "Deploy",
+   `docs/ops-runbook.md`, and card 0037's task "Deploy (card 0036's route: `pwsh ./deploy.ps1`)").
+   It is invoked as `pwsh ./deploy.ps1`, and the VM has no `pwsh`.
+3. **The database pull.** `db-pull.ps1` (`pwsh ./db-pull.ps1`) pipes a production `mysqldump` into a
+   local MySQL through `C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe`. That path and `pwsh`
+   are both absent on the VM.
+
+## Links
+
+**Relates to**
+- `0037` - its Plan and task name `pest.bat`, `pint.bat` and `pwsh ./deploy.ps1`, which criteria
+  #1 and #2 replace.
+- `0025` - its Plan says to stand in `C:\Dev\Regenesis` and use the PowerShell tool (criterion #1).
+- `0036` - the card 0037 cites as the deploy route; read it before porting `deploy.ps1`.
+
+## Not this card
+`tools/grm-sync/`, its `.bat`, `.vbs` and Task Scheduler XML, and the Windows WoW paths listed in
+`resources/views/admin/sync/index.blade.php`: they describe the WoW PC and are right. The server-side
+`deploy.sh`. Cards' Comments, which are history rather than instructions.
+
+## Acceptance
+<!-- AC:BEGIN -->
+- [ ] #1 WHEN a session reads `docs/HANDOVER.md` "How to pick up", or the Plan of card 0025 or 0037,
+      THE TEXT SHALL give the suite as `vendor/bin/pest` (or `php artisan test`) and style as
+      `vendor/bin/pint --test`, run from the project root, and SHALL name no `.bat` file, `C:\` path
+      or PowerShell as a requirement. proves: `it names no windows-only run command in the handover or an open card plan`
+- [ ] #2 WHEN Rob deploys from ubuntu-dev, A DEPLOY SCRIPT THAT NEEDS NO `pwsh` SHALL do what
+      `deploy.ps1` does (build, commit `public/build/` if changed, push, run `deploy.sh` over ssh),
+      and `README.md` "Deploy" SHALL name it. proves: manual, on ubuntu-dev run the script's dry
+      run; pass is the same step list `pwsh ./deploy.ps1 -DryRun` prints, with nothing sent
+- [ ] #3 WHEN a session pulls the production database on ubuntu-dev, A SCRIPT THAT NEEDS NO `pwsh`
+      SHALL find `mysql` on PATH (or run it in Docker) instead of the Windows MySQL path. proves:
+      manual, on ubuntu-dev run its dry run; pass is a printed `ssh ... mysqldump | mysql` pipeline
+      naming no `C:\` path, with nothing run
+<!-- AC:END -->
+
+## Tasks
+- [ ] Write the docs test and watch it go red on today's HANDOVER and cards 0025 and 0037
+- [ ] Rewrite "How to pick up" and the browser-check trap for both machines; fix the
+      `tools/build-webp.php` header
+- [ ] Port `deploy.ps1` and `db-pull.ps1` to Bash beside the PowerShell originals, so the PC keeps
+      working until the move is done
+
+## Plan
+#1's named test goes in a new `tests/Feature/RunDocsTest.php` (Pest). Read `deploy.ps1` whole first: it already shells out to `npm`, `git` and `ssh`, so a Bash port is
+the same calls in the same order. Keep `-DryRun` in both ports; it is the proof for #2 and #3.
+Rewriting the Plans of 0025 and 0037 is a card edit, which a loop build cannot land (ProgressBoard's
+`Save-BuildResult` reverts card edits), so an attended session does that half of #1.
+
+## Comments
+<!-- The card's thread, appended by ProgressBoard. Append-only: entries are added, never edited or removed. An entry beginning **Decided:** is an answer, and that is what a decision card exits on. -->
