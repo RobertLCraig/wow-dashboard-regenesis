@@ -74,3 +74,12 @@ Rewriting the Plans of 0025 and 0037 is a card edit, which a loop build cannot l
 
 ## Comments
 <!-- The card's thread, appended by ProgressBoard. Append-only: entries are added, never edited or removed. An entry beginning **Decided:** is an answer, and that is what a decision card exits on. -->
+
+**2026-10-27** RESULT: partial
+TESTS: +3 new (1 green, 2 skipped: the card-Plan half of #1); suite 803 passed, 2 skipped; pint passed
+TOUCHED: docs/HANDOVER.md, README.md, tools/build-webp.php, deploy-local.sh, db-pull.sh, tests/Feature/RunDocsTest.php
+OUT-OF-SCOPE: none
+#1: HANDOVER "How to pick up" and its browser trap are rewritten for both boxes, and the named test passes on them. I watched it fail first: the test checked that HANDOVER names vendor/bin/pest, and the old text named only .\vendor\bin\pest.bat. The Plans of 0025 and 0037 still name pest.bat, C:\Dev\Regenesis and PowerShell. A loop build cannot edit a card, so the second test (dataset 0025, 0037) went red and is now ->skip()'d. An attended session rewrites those two Plans, removes the skip, and then #1 is met.
+#2: deploy-local.sh is a Bash port of deploy.ps1. It has the same 6 steps and takes --dry-run. README "Deploy" names it. It is not deploy.sh, because that name is the server-side script. Its Git Bash dry run on the PC printed the same step list as pwsh ./deploy.ps1 -DryRun. Still owed: the dry run on ubuntu-dev, which is the proof the card asks for. So #2 is not claimed.
+#3: db-pull.sh uses `mysql` from PATH, or --mysql 'docker exec -i -e MYSQL_PWD <c> mysql'. Its --dry-run prints the ssh ... mysqldump | mysql pipeline, with no C:\ path and nothing run (checked in Git Bash). Still owed: the same dry run on ubuntu-dev. The real pull has not been run anywhere.
+Not changed: docs/planning/next-session.md still gives the Herd php84 path. The card's Why names it, but no task or criterion does.
