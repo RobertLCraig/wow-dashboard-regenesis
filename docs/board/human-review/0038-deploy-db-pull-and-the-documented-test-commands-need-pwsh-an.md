@@ -98,3 +98,30 @@ This take found the build from 730aa85 complete. Nothing that remains can be don
 Add not_for_the_loop: to this card, or the loop will pick it up again with nothing to build.
 
 **2026-10-27** The loop moved this card from in-progress/ to human-review/. 2 takes in a row ended with it still in in-progress/, and the last one said: `made no progress: 3 of 3 still open, exactly as this take found it`. What this card is waiting for is not another session. bin/work-card.ps1 counts those takes out of storage/logs/work-card.log, and will start it again as soon as a person has moved it back to todo/.
+
+### 2026-10-27 manager (m20261027174442-160a)
+
+**outcome: rob**
+
+The build is done, and what is left is two card edits by a person plus two dry runs on ubuntu-dev, which a loop session on Windows cannot do.
+
+**what the session said**
+
+The builder has done all it can. I checked three things in the repo:
+
+- `deploy-local.sh` and `db-pull.sh` are there.
+- The second test in `tests/Feature/RunDocsTest.php` still has its `->skip()`. That is the test that checks the card Plans.
+- The Plans of cards 0025 and 0037 still name `pest.bat`, `pint.bat`, `C:\Dev\Regenesis` or PowerShell.
+
+No box on this card is ticked, so there is nothing to untick. The work that is left cannot be done by a loop session on the PC:
+
+1. **#1:** An attended session (one where a person is present) must rewrite the Plans of cards 0025 and 0037. The loop cannot edit a card. Then remove the `->skip()` and run `vendor/bin/pest`.
+2. **#2:** On ubuntu-dev, run `bash deploy-local.sh --dry-run`. Compare its step list with what `pwsh ./deploy.ps1 -DryRun` prints.
+3. **#3:** On ubuntu-dev, run `bash db-pull.sh --dry-run`. Make sure it prints an `ssh ... mysqldump | mysql` pipeline with no `C:\` path.
+
+The branch must get to the VM before steps 2 and 3 can run. Add `not_for_the_loop:` to the card, or the loop will take it again with nothing to build.
+
+WHY: The build is done, and what is left is two card edits by a person plus two dry runs on ubuntu-dev, which a loop session on Windows cannot do.
+
+OUTCOME: rob
+
