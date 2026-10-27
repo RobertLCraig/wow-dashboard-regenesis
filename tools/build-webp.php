@@ -9,7 +9,7 @@
  |      that are already up to date.
  |
  | Run from the repo root:
- |   C:/Users/r/.config/herd/bin/php84/php.exe -d memory_limit=1024M tools/build-webp.php
+ |   php -d memory_limit=1024M tools/build-webp.php
  |
  | Quality 85 keeps icons visually identical at typical render sizes
  | (16-48px) while halving bytes vs the source PNGs.

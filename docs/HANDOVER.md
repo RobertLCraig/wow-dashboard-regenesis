@@ -179,13 +179,20 @@ own options and recommendation, so they are not restated here. Two things need s
 
 ## How to pick up
 
-From PowerShell, in the repository root.
+From the repository root, on either dev box (Rob's PC or the `ubuntu-dev` VM).
 
-```powershell
-.\vendor\bin\pest.bat          # the whole suite, sqlite in memory, about a minute
-.\vendor\bin\pint.bat --test   # style. Any path argument, or none, gives the same answer
-php artisan serve --port=8000  # or use Herd at https://regenesis.test
+```sh
+vendor/bin/pest                # the whole suite, sqlite in memory, about a minute (or php artisan test)
+vendor/bin/pint --test         # style. Any path argument, or none, gives the same answer
+php artisan serve --port=8000  # a throwaway server for this checkout
 ```
+
+On Rob's PC, PHP comes from Laravel Herd and the shell that has it on PATH is the one to use; Git
+Bash there does not. On `ubuntu-dev`, PHP is on PATH in any shell.
+
+Deploy and the production database pull each have two scripts that do the same steps:
+`bash deploy-local.sh` / `bash db-pull.sh` (needs only Bash, for `ubuntu-dev`) and `deploy.ps1` /
+`db-pull.ps1` (the PC). Each takes a dry run flag; see the README "Deploy".
 
 **The Pint false clean is fixed, and `pint.json` is what fixes it.** Card `0016` found that the
 discriminator was never the path argument: it was Pint's result cache. Pint puts that cache in the
@@ -196,9 +203,9 @@ clean. `pint.json` now names `.pint.cache` in the repository root instead, so th
 checkout, gitignored, and thrown away with the worktree. **Do not delete `pint.json`.** If a style
 result ever looks wrong, delete `.pint.cache` and run again.
 
-**TRAP: a browser check run from a git worktree proves nothing.** Herd serves this project from
-`C:\Dev\Regenesis` whatever worktree you are standing in, so `regenesis.test` will show Rob's tree
-and not yours. Say in your card comment that a browser check is still owed, rather than reporting one
+**TRAP: a browser check run from a git worktree proves nothing.** The local site is served from
+Rob's own checkout whatever worktree you are standing in: Herd at `https://regenesis.test` on the
+PC, PHP-FPM behind Caddy on `ubuntu-dev`. Either one shows Rob's tree and not yours. Say in your card comment that a browser check is still owed, rather than reporting one
 as passed.
 
 **TRAP: the two database size meters are different numbers and the gap has been gigabytes.**
