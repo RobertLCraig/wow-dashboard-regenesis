@@ -3,6 +3,10 @@ no_outward_effect: "deploy" is a script written and proved by a dry run on the d
 ---
 # Deploy, db-pull and the documented test commands need pwsh and Herd, which the Ubuntu VM does not have
 
+## What I need from you
+
+The loop moved this card from in-progress/ to human-review/. 2 takes in a row ended with it still in in-progress/, and the last one said: `made no progress: 3 of 3 still open, exactly as this take found it`. What this card is waiting for is not another session. bin/work-card.ps1 counts those takes out of storage/logs/work-card.log, and will start it again as soon as a person has moved it back to todo/.
+
 ## Why
 Dev work and the unattended loop are moving to the Ubuntu VM `ubuntu-dev` (code in
 `/home/rob/dev`, PHP 8.5 CLI, Node, Docker, no `pwsh`, no Laravel Herd, sites served by PHP-FPM
@@ -92,3 +96,5 @@ This take found the build from 730aa85 complete. Nothing that remains can be don
 #1: the Plans of 0025 (in-progress) and 0037 (human-review) still name C:\Dev\Regenesis, PowerShell and pest.bat/pint.bat. Only an attended session can edit a card. Then remove the ->skip() in tests/Feature/RunDocsTest.php and run the suite.
 #2 and #3: the proof is a dry run of deploy-local.sh --dry-run and db-pull.sh --dry-run ON ubuntu-dev. This session runs on Windows and cannot push, so the branch cannot reach the VM. Rob (or an attended session on ubuntu-dev after the merge) runs both dry runs and compares the step list with pwsh ./deploy.ps1 -DryRun.
 Add not_for_the_loop: to this card, or the loop will pick it up again with nothing to build.
+
+**2026-10-27** The loop moved this card from in-progress/ to human-review/. 2 takes in a row ended with it still in in-progress/, and the last one said: `made no progress: 3 of 3 still open, exactly as this take found it`. What this card is waiting for is not another session. bin/work-card.ps1 counts those takes out of storage/logs/work-card.log, and will start it again as soon as a person has moved it back to todo/.
