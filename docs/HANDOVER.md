@@ -148,7 +148,8 @@ several homes for one concern, and a decision log is owed.
 - **In progress:** whatever `board:order` (under What's next) reports. `0004` (reclaim the space the
   snapshot tables took) carries `not_for_the_loop:`, because the step left is an `OPTIMIZE TABLE` on
   the live host that only a person can run.
-- **Known bugs / broken:** production may still have no write grants, see Blockers. `pint --test`
+- **Known bugs / broken:** none open on the database grants: the last revocation was restored
+  2026-09-07 ([runbook log](ops-runbook.md#grant-restoration-log)). `pint --test`
   exits 0 on the whole tree since card `0014`'s second pass (2026-09-28).
 
 ## What's next (in order)
@@ -171,9 +172,9 @@ for a person rather than a build; its own file says which, so read it before sta
 The person's queue is [`docs/board/human-review/`](board/human-review/). Each card there carries its
 own options and recommendation, so they are not restated here. Two things need saying:
 
-- **`0001`'s `waiting_on:` recheck date was 2026-08-20 and has passed.** It is the oldest thing on
-  the board and `0004` is blocked behind it. Until somebody logs in to the live site and confirms
-  the database write grants came back, production may still be read-only.
+- **`0001` is closed (2026-11-03, Paperclip ROB-519).** Write grants came back on 2026-08-20 and
+  again on 2026-09-07 after the next revocation; both dates are in the
+  [runbook's grant restoration log](ops-runbook.md#grant-restoration-log). `0004` no longer waits on it.
 - **`0013` is a rewrite of the board's own cards** and it is the reason several cards read the way
   they do.
 
