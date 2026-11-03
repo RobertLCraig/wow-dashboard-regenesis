@@ -27,6 +27,13 @@ class DatabaseSize
             return null;
         }
 
+        // MySQL 8 serves information_schema sizes from a cache refreshed once a
+        // day by default, so 64 MB written an hour ago read as nothing. Ask for
+        // live figures. MariaDB has no such cache and no such variable.
+        if (DB::select("SHOW VARIABLES LIKE 'information_schema_stats_expiry'") !== []) {
+            DB::statement('SET SESSION information_schema_stats_expiry = 0');
+        }
+
         $rows = DB::select(
             'SELECT table_name AS name, (data_length + index_length + data_free) / 1048576 AS mb
              FROM information_schema.tables

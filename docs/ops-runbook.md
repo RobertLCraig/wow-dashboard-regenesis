@@ -31,6 +31,10 @@ Hostinger shared hosting, account `u408983312`). Deploy mechanics live in
   ```sh
   php artisan tinker --execute='echo DB::select("SELECT ROUND(SUM(data_length+index_length+data_free)/1048576,1) AS mb FROM information_schema.tables WHERE table_schema=DATABASE()")[0]->mb;'
   ```
+  On MySQL 8 that figure can be up to a day old: `information_schema` sizes
+  come from a cache (`information_schema_stats_expiry`, 86400 s by default).
+  Run `DB::statement('SET SESSION information_schema_stats_expiry = 0');`
+  first in the same tinker call for a live number. MariaDB has no such cache.
 - **PHP: 30s wall clock**, no Node/Lua. Syncs run as batched cron jobs.
 - **MySQL: `MAX_STATEMENT_TIME 120s`** on the app DB user.
 
@@ -200,7 +204,10 @@ baseline for how long a restore takes.
   host meters, not the row figure. Cap and threshold are config because both
   belong to the hosting plan: `DIGEST_DB_CAP_MB` (3072) and `DIGEST_DB_WARN_AT`
   (0.8) in `config/digest.php`. Nothing is printed on sqlite; there is no
-  `information_schema` to read.
+  `information_schema` to read. On MySQL 8 the probe turns off the
+  `information_schema` stats cache for its session first, so the figure is
+  live rather than up to a day old (checked against MySQL 8.4 and MariaDB 11.4
+  in Docker on 2026-11-03, card 0002).
 - **Dedup-on-write for `member_equipment_snapshots`** (board card 0003), in
   `EquipmentSnapshotImporter::pull`. When a member's gear is unchanged since
   their last row, the importer moves that row onto the new snapshot instead of
