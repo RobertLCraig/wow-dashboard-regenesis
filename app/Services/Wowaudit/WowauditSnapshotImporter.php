@@ -42,6 +42,9 @@ class WowauditSnapshotImporter
         }
 
         $periodResp = $this->client->period();
+        if (in_array($periodResp->status(), [401, 403], true)) {
+            throw new \RuntimeException("wowaudit API key was rejected (/period returned {$periodResp->status()}); make a new key in wowaudit and set WOWAUDIT_API_KEY");
+        }
         if (! $periodResp->successful()) {
             throw new \RuntimeException("wowaudit /period returned {$periodResp->status()}");
         }

@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Services\Wowaudit\WowauditClient;
 use App\Services\Wowaudit\WowauditSnapshotImporter;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Pulls a fresh wowaudit snapshot for the current Blizzard period.
@@ -38,6 +39,9 @@ class PullWowauditSnapshot extends Command
         try {
             $result = $importer->pullCurrentPeriod();
         } catch (\Throwable $e) {
+            // The scheduler discards console output and logs only the exit
+            // code, so the reason has to reach the Laravel log as well.
+            Log::error('wowaudit pull failed', ['error' => $e->getMessage()]);
             $this->error('wowaudit pull failed: '.$e->getMessage());
 
             return self::FAILURE;
