@@ -12,14 +12,6 @@ function runDocsSection(string $markdown, string $heading): string
     return $m[1];
 }
 
-function runDocsCard(string $number): string
-{
-    $files = glob(base_path("docs/board/*/{$number}-*.md"));
-    expect($files)->toHaveCount(1);
-
-    return file_get_contents($files[0]);
-}
-
 function expectNoWindowsRunCommand(string $text): void
 {
     expect($text)
@@ -37,9 +29,6 @@ it('names no windows-only run command in the handover or an open card plan', fun
     expectNoWindowsRunCommand($pickUp);
 });
 
-// The card half of criterion #1. A loop build cannot edit a card (ProgressBoard reverts it),
-// so card 0038's Plan leaves these two Plans to an attended session. Remove the skip once done.
-it('names no windows-only run command in the plan of card', function (string $number) {
-    expectNoWindowsRunCommand(runDocsSection(runDocsCard($number), 'Plan'));
-})->with(['0025', '0037'])
-    ->skip('card 0038: the Plans of cards 0025 and 0037 need an attended session to rewrite');
+// Cards 0025 and 0037 left docs/board/ on 2026-11-03 (commit 791b434) and are now board tasks
+// RG-0025 and RG-0037 in Postgres. A test may not call that service, so their Plans are checked
+// by hand on the board, not here.
