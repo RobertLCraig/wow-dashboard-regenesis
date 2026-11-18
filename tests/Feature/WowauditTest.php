@@ -7,6 +7,7 @@ use App\Services\Wowaudit\WowauditClient;
 use App\Services\Wowaudit\WowauditSnapshotImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 uses(RefreshDatabase::class);
 
@@ -211,4 +212,34 @@ it('equipped ilvl is the average across all configured slots', function () {
     (new WowauditSnapshotImporter(WowauditClient::fromConfig(), 'Regenesis-Silvermoon'))->pullCurrentPeriod();
     $snap = MemberSnapshot::query()->latest('id')->first();
     expect($snap->ilvl)->toBe(215);
+});
+
+it('logs the reason when the wowaudit pull fails', function () {
+    Log::spy();
+    Http::fake([
+        'wowaudit.test/v1/period' => Http::response(['error' => 'boom'], 500),
+    ]);
+
+    $this->artisan('wowaudit:pull')->assertExitCode(1);
+
+    Log::shouldHaveReceived('error')
+        ->withArgs(fn (string $message, array $context = []) => $message === 'wowaudit pull failed'
+            && str_contains($context['error'] ?? '', '500'))
+        ->once();
+});
+
+it('says the key was rejected when wowaudit returns 401', function () {
+    Log::spy();
+    Http::fake([
+        'wowaudit.test/v1/period' => Http::response(['error' => 'unauthorized'], 401),
+    ]);
+
+    $this->artisan('wowaudit:pull')->assertExitCode(1);
+
+    Log::shouldHaveReceived('error')
+        ->withArgs(fn (string $message, array $context = []) => $message === 'wowaudit pull failed'
+            && str_contains($context['error'] ?? '', 'API key was rejected')
+            && str_contains($context['error'] ?? '', '401')
+            && ! str_contains($context['error'] ?? '', 'test-wowaudit-key'))
+        ->once();
 });
