@@ -365,16 +365,16 @@ tools/grm-sync/                                 # PowerShell sync + Task Schedul
 ## Deploy
 
 ```sh
-pwsh ./deploy.ps1            # build, push, run server-side deploy.sh
-pwsh ./deploy.ps1 -DryRun    # show what would happen
-
-# ubuntu-dev, or anywhere without pwsh: the same steps in Bash
 bash deploy-local.sh             # build, push, run server-side deploy.sh
 bash deploy-local.sh --dry-run   # show what would happen
 
 # pull the production database into local MySQL (mysql client on PATH)
 bash db-pull.sh --dry-run        # print the ssh ... mysqldump | mysql pipeline
-pwsh ./db-pull.ps1 -DryRun       # the PC's version
+
+# the same three on the Windows laptop
+pwsh ./deploy.ps1                # laptop only (needs pwsh)
+pwsh ./deploy.ps1 -DryRun        # laptop only (needs pwsh)
+pwsh ./db-pull.ps1 -DryRun       # laptop only (needs pwsh and the Windows MySQL client)
 ```
 
 `deploy-local.sh` and `db-pull.sh` are ports of the `.ps1` scripts; change

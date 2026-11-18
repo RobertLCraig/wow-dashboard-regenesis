@@ -154,18 +154,19 @@ several homes for one concern, and a decision log is owed.
 
 ## What's next (in order)
 
-The queue is [`docs/board/todo/`](board/todo/), one card per file, and the folder a card sits in is
-its state. Read [`docs/board/README.md`](board/README.md) once before working one.
+The queue is the ProgressBoard board, prefix `RG`. The card files under `docs/board/` left the repo
+on 2026-11-03 (commit `791b434`) and became board tasks; `docs/board/done/` and `discarded/` are history.
 
-**This file names no queue, on purpose.** Cards change lane faster than this document is saved, and
+**This file names no queue, on purpose.** Tasks change status faster than this document is saved, and
 a list written here went stale the day it shipped. Ask the board for the order instead:
 
-```powershell
-php C:\Dev\ProgressBoard\artisan board:order Regenesis
+```sh
+board status                          # what is moving, blocked and waiting on Rob
+board find <words> --project=RG       # this project's tasks matching any of the words
 ```
 
-One line per card in the work lanes, in the order to take them. A card may be a decision or a job
-for a person rather than a build; its own file says which, so read it before starting.
+One line per task. A task may be a decision or a job for a person rather than a build; its brief
+says which, so read it (`board show <id>`) before starting.
 
 ## Blockers / open questions
 

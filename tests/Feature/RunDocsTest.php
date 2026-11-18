@@ -33,7 +33,44 @@ it('names no windows-only run command in the handover pick-up section', function
 // RG-0025 and RG-0037 in Postgres. A test may not call that service, so their Plans are checked
 // by hand on the board, not here.
 
-it('gives the bash deploy route wherever a deploy command is given', function () {
+/** Every line inside a fenced code block, so a command is checked wherever in the file it sits. */
+function runDocsCodeLines(string $markdown): array
+{
+    preg_match_all('/^```[^\n]*\n(.*?)^```/ms', $markdown, $m);
+
+    return array_values(array_filter(
+        explode("\n", implode("\n", $m[1])),
+        fn (string $line) => trim($line) !== '',
+    ));
+}
+
+/** Rob, 2026-11-03: docs are written for ubuntu-dev first; a laptop-only step says so on its line. */
+function expectWindowsLinesLabelled(array $lines): void
+{
+    foreach ($lines as $line) {
+        if (preg_match('/\.bat\b|\bC:[\\\\\/]|powershell|pwsh/i', $line)) {
+            expect($line)->toContain('laptop only');
+        }
+    }
+}
+
+it('labels every windows-only command in a handover code block laptop only', function () {
+    $lines = runDocsCodeLines(file_get_contents(base_path('docs/HANDOVER.md')));
+
+    // A parse that found no code would pass this vacuously.
+    expect(preg_grep('/^vendor\/bin\/pest\b/', $lines))->not->toBeEmpty();
+    expectWindowsLinesLabelled($lines);
+});
+
+it('gives the bash route first in the README Deploy section and labels the pwsh lines laptop only', function () {
+    $lines = runDocsCodeLines(runDocsSection(file_get_contents(base_path('README.md')), 'Deploy'));
+    $commands = array_values(array_filter($lines, fn (string $line) => ! str_starts_with(ltrim($line), '#')));
+
+    expect($commands[0] ?? '')->toStartWith('bash deploy-local.sh');
+    expectWindowsLinesLabelled($lines);
+});
+
+it('gives the bash deploy route in the README First deploy section and the ops runbook', function () {
     $readme = file_get_contents(base_path('README.md'));
     preg_match('/^### 7\. First deploy\s*$(.*?)(?=^#{2,3} )/ms', $readme, $m);
 
