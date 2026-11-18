@@ -175,8 +175,10 @@ says which, so read it (`board show <id>`) before starting.
 
 ## Blockers / open questions
 
-The person's queue is [`docs/board/human-review/`](board/human-review/). Each card there carries its
-own options and recommendation, so they are not restated here. Two things need saying:
+Work waiting on a person is on the ProgressBoard board, not in `docs/board/` (those card folders
+emptied on 2026-11-03, commit `791b434`). `board status` lists it under "FOR ROB"; this project's
+lines are the ones whose id starts `RG-`. Each task's brief carries its own options and
+recommendation (`board show <id>`), so they are not restated here. Two things need saying:
 
 - **`0001` is closed (2026-11-03, Paperclip ROB-519).** Write grants came back on 2026-08-20 and
   again on 2026-09-07 after the next revocation; both dates are in the
@@ -230,7 +232,6 @@ his tree. Credentials are named in the README's first-time setup and their value
 |---|---|
 | `/handover resume` | starting fresh: reads this file and the board, then starts the head card |
 | `/handover save` | ending a session: reconciles the board and updates this file |
-| `/review-card` | a card is sitting in `docs/board/ai-review/` |
 | `/diagnosing-bugs` | something is broken, slow or silent, before theorising about the cause |
 | `/checkpoint` | update the doc set and commit |
 | `php artisan tinker` | poking the data shape; the README lists three starter queries |

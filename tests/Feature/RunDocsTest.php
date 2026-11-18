@@ -86,6 +86,20 @@ it('names in the handover current state only board commands that the what next b
     }
 });
 
+it('sends no handover reader to an empty card folder for work, and names the board instead', function () {
+    $handover = file_get_contents(base_path('docs/HANDOVER.md'));
+    $queues = ['todo', 'in-progress', 'ai-review', 'human-review'];
+
+    // The queue folders emptied when the cards became board tasks (commit 791b434). A folder that
+    // holds a card again may be named; only an empty one sends the reader to nothing.
+    foreach ($queues as $queue) {
+        if (glob(base_path("docs/board/{$queue}/*.md")) === []) {
+            expect($handover)->not->toContain("docs/board/{$queue}/");
+        }
+    }
+    expect(runDocsSection($handover, 'Blockers / open questions'))->toContain('board status');
+});
+
 it('gives the bash route first in the README Deploy section and labels the pwsh lines laptop only', function () {
     $lines = runDocsCodeLines(runDocsSection(file_get_contents(base_path('README.md')), 'Deploy'));
     $commands = array_values(array_filter($lines, fn (string $line) => ! str_starts_with(ltrim($line), '#')));
