@@ -145,7 +145,7 @@ several homes for one concern, and a decision log is owed.
   webhook receiver, Warcraft Logs ingest and parse widgets, the composition planner, the weekly
   digest, Google Calendar push, and the drag-and-drop dashboard layout editor. The suite is Pest and
   covers the parsers, the importers, the auth gating, the webhook and the ICS output.
-- **In progress:** whatever `board:order` (under What's next) reports. `0004` (reclaim the space the
+- **In progress:** whatever `board now` (under What's next) lists with an `RG-` id. `0004` (reclaim the space the
   snapshot tables took) carries `not_for_the_loop:`, because the step left is an `OPTIMIZE TABLE` on
   the live host that only a person can run.
 - **Known bugs / broken:** none open on the database grants: the last revocation was restored
@@ -158,14 +158,19 @@ The queue is the ProgressBoard board, prefix `RG`. The card files under `docs/bo
 on 2026-11-03 (commit `791b434`) and became board tasks; `docs/board/done/` and `discarded/` are history.
 
 **This file names no queue, on purpose.** Tasks change status faster than this document is saved, and
-a list written here went stale the day it shipped. Ask the board for the order instead:
+a list written here went stale the day it shipped. Ask the board instead:
 
 ```sh
+board now                             # what is in progress, one line per task
 board status                          # what is moving, blocked and waiting on Rob
 board find healer --project=RG        # this project's tasks whose title or brief mentions "healer"
 ```
 
-Swap `healer` for your own word (or several). One line per task. A task may be a decision or a job for a person rather than a build; its brief
+`board now` and `board status` cover every project; this project's lines are the ones whose id
+starts `RG-`. `board find` is a search, not the queue: swap `healer` for your own word (or several).
+The board has no command that prints this project's queue in order (`board order Regenesis` reads the
+old card folders, which are empty, so it prints nothing), so take the next task from `board status`.
+One line per task. A task may be a decision or a job for a person rather than a build; its brief
 says which, so read it (`board show <id>`) before starting.
 
 ## Blockers / open questions

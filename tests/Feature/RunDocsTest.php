@@ -74,6 +74,18 @@ it('gives handover shell commands that run as written, with no <placeholder> for
     }
 });
 
+it('names in the handover current state only board commands that the what next block gives', function () {
+    $handover = file_get_contents(base_path('docs/HANDOVER.md'));
+    preg_match_all('/`board[: ](\w+)/', runDocsSection($handover, 'Current state'), $named);
+    $given = implode("\n", runDocsCodeLines(runDocsSection($handover, "What's next (in order)")));
+
+    // A Current state that names no board command would pass this vacuously.
+    expect($named[1])->not->toBeEmpty();
+    foreach ($named[1] as $command) {
+        expect($given)->toMatch('/^board '.preg_quote($command, '/').'\b/m');
+    }
+});
+
 it('gives the bash route first in the README Deploy section and labels the pwsh lines laptop only', function () {
     $lines = runDocsCodeLines(runDocsSection(file_get_contents(base_path('README.md')), 'Deploy'));
     $commands = array_values(array_filter($lines, fn (string $line) => ! str_starts_with(ltrim($line), '#')));
