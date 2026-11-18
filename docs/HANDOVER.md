@@ -162,10 +162,10 @@ a list written here went stale the day it shipped. Ask the board for the order i
 
 ```sh
 board status                          # what is moving, blocked and waiting on Rob
-board find <words> --project=RG       # this project's tasks matching any of the words
+board find healer --project=RG        # this project's tasks whose title or brief mentions "healer"
 ```
 
-One line per task. A task may be a decision or a job for a person rather than a build; its brief
+Swap `healer` for your own word (or several). One line per task. A task may be a decision or a job for a person rather than a build; its brief
 says which, so read it (`board show <id>`) before starting.
 
 ## Blockers / open questions

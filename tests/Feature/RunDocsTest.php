@@ -62,6 +62,18 @@ it('labels every windows-only command in a handover code block laptop only', fun
     expectWindowsLinesLabelled($lines);
 });
 
+it('gives handover shell commands that run as written, with no <placeholder> for bash to read as a redirect', function () {
+    preg_match_all('/^```(?:sh|bash|shell)\n(.*?)^```/ms', file_get_contents(base_path('docs/HANDOVER.md')), $m);
+    $lines = array_filter(explode("\n", implode("\n", $m[1])), fn (string $line) => trim($line) !== '');
+
+    expect($lines)->not->toBeEmpty();
+    foreach ($lines as $line) {
+        // Only the command is run; a trailing "# ..." comment may say anything.
+        $command = preg_replace('/(^|\s)#.*$/', '', $line);
+        expect($command)->not->toMatch('/<[^>\s]+>/');
+    }
+});
+
 it('gives the bash route first in the README Deploy section and labels the pwsh lines laptop only', function () {
     $lines = runDocsCodeLines(runDocsSection(file_get_contents(base_path('README.md')), 'Deploy'));
     $commands = array_values(array_filter($lines, fn (string $line) => ! str_starts_with(ltrim($line), '#')));
