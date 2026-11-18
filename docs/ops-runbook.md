@@ -2,7 +2,8 @@
 
 Operational reference for the production site (`regenesis.enhanceify.co.uk`,
 Hostinger shared hosting, account `u408983312`). Deploy mechanics live in
-[README.md](../README.md#deploy) and `deploy.ps1` / `deploy.sh`.
+[README.md](../README.md#deploy): `deploy-local.sh` (Bash, ubuntu-dev) or
+`deploy.ps1` (pwsh, laptop) runs locally, then `deploy.sh` on the server.
 
 ## Hostinger hard limits worth knowing
 

@@ -256,9 +256,15 @@ schtasks /Run /TN RegenesisGrmSync
 
 ### 7. First deploy
 ```sh
-pwsh ./deploy.ps1                    # build, push, run server-side deploy.sh
-pwsh ./deploy.ps1 -DryRun            # preview only
+bash deploy-local.sh                 # build, push, run server-side deploy.sh
+bash deploy-local.sh --dry-run       # preview only
+
+# laptop only (needs pwsh): the same steps
+pwsh ./deploy.ps1
+pwsh ./deploy.ps1 -DryRun
 ```
+
+Both routes are described under [Deploy](#deploy).
 
 The server-side `deploy.sh` runs migrations, restarts the queue worker,
 and pings `/up`.
