@@ -15,6 +15,7 @@
         p{color:#aaa;line-height:1.6;}
         a{color:#5865F2;}
     </style>
+@include('partials.umami')
 </head>
 <body>
 <div class="card">

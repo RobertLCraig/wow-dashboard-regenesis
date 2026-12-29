@@ -32,6 +32,7 @@
         a.btn:hover { background: #4752c4; }
         .meta { margin-top: 2rem; font-size: 0.85rem; color: #666; }
     </style>
+@include('partials.umami')
 </head>
 <body>
 <div class="card">

@@ -424,6 +424,7 @@
         .cls-WARLOCK     { color: #8788EE; }
         .cls-WARRIOR     { color: #C69B6D; }
     </style>
+    @include('partials.umami')
     @stack('head')
 </head>
 @php
