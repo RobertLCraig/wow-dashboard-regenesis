@@ -182,6 +182,7 @@ baseline for how long a restore takes.
 | 2026-07-08 | 2026-07-09 | auto-restored within a day of the truncate |
 | ~2026-07-10 | 2026-08-20 | syncs refilled the tables and re-tripped the cap within a day; truncated again 2026-08-19, 3234 → 1468 MB. Auto-restored within a day of the truncate, no ticket needed: Rob logged in and saved a team schedule on 2026-08-20 (card 0001, Paperclip ROB-519). The syncs then wrote enough to refill the cap by ~2026-09-06 (next row), so they were writing again too. |
 | ~2026-09-06 | 2026-09-07 | 30-day window outgrew the cap; window cut to 7 days + rebuild, 3066 → 1263 MB, no data thrown away. `GRANT ALL` restored the same day, within hours — the fastest restore so far, and the first one confirmed by a "size is in order" email rather than by polling. |
+| none since 2026-09-07 | 2026-12-24 | Live check, not a restore (RG-0044, for RG-0001). On the Hostinger checkout at 22:44 UTC: `SHOW GRANTS` gave `GRANT ALL PRIVILEGES ON u408983312_regenesis_wow.*` to `u408983312_regen`@`127.0.0.1`; `php artisan blizzard:pull-roster` exited 0 (835 members, 0 new, 0 updated, so it wrote no member rows); the newest `1142` / `command denied` line in `laravel.log` is from 2026-08-19. Use this as the baseline for the next incident. |
 
 ---
 
