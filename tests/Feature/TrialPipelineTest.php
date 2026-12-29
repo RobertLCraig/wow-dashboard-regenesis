@@ -146,7 +146,9 @@ it('lists a departed trial or raider under alumni', function () {
 });
 
 it('lists a recruit form with no team under applied', function () {
-    pipelineForm('Hopeful', '2026-10-01 18:00:00');
+    // Relative, not a fixed date: the applied column only shows forms from the last 60 days.
+    $hopefulAt = now()->subDays(10)->setTime(18, 0);
+    pipelineForm('Hopeful', $hopefulAt);
     pipelineForm('Signedup', now()->subDays(5));
     pipelineMember('Signedup-Silvermoon', [TeamMapping::TEAM_HEROIC_TRIAL]);
     pipelineForm('Ancient', now()->subDays(61));
@@ -156,7 +158,7 @@ it('lists a recruit form with no team under applied', function () {
 
     $applied = pipelineColumn(pipelinePage(), 'applied');
 
-    expect($applied)->toMatch('/Hopeful.*?2026-10-01/s')
+    expect($applied)->toMatch('/Hopeful.*?'.$hopefulAt->format('Y-m-d').'/s')
         ->toContain('Returner')
         ->not->toContain('Signedup')
         ->not->toContain('Ancient');
